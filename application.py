@@ -6,7 +6,7 @@ from flask import Flask, render_template_string, request
 
 app = Flask(__name__)
 
-with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "KNN.pkl"), "rb") as f:
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "knn.pkl"), "rb") as f:
     model = pickle.load(f)
 
 # Assumed label encoding (alphabetical). Check it against your training notebook.
@@ -17,6 +17,8 @@ FIELDS = {
     "PaymentTier": {"1": 1, "2": 2, "3": 3},
     "Age": {str(a): a for a in range(22, 42)},
     "Gender": {"Female": 0, "Male": 1},
+    "EverBenched": {"No": 0, "Yes": 1},
+    "ExperienceInCurrentDomain": {str(y): y for y in range(0, 8)},
 }
 
 PAGE = """<!doctype html>
